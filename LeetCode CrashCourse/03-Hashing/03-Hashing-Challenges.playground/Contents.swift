@@ -161,11 +161,9 @@ check(largestUniqueNumber([9, 9, 8, 8]), -1, "largest unique 2")
  Input: text = "leetcode"           Output: 0
  */
 func maxNumberOfBalloons(_ text: String) -> Int {
-    var textArray = Array(text)
     var counts = [Character: Int]()
-    var answer = 0
     
-    for character in textArray {
+    for character in text {
         counts[character, default: 0] += 1
     }
     return min(
