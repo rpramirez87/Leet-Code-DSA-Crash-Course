@@ -221,8 +221,25 @@ check(findMaxLength([0, 1, 1, 1, 1, 1, 0, 0, 0]), 6, "contiguous array 3")
  Input: ransomNote = "aa", magazine = "aab"   Output: true
  */
 func canConstruct(_ ransomNote: String, _ magazine: String) -> Bool {
-    // TODO: implement
-    return false
+    var ransomCount = [Character: Int]()
+    for character in ransomNote {
+        ransomCount[character, default: 0] += 1
+    }
+    
+    var magazineCount = [Character: Int]()
+    for character in magazine {
+        magazineCount[character, default: 0] += 1
+    }
+    for count in ransomCount {
+        guard let magazineCount = magazineCount[count.key] else {
+            return false
+        }
+        
+        if magazineCount < count.value {
+            return false
+        }
+    }
+    return true
 }
 
 check(canConstruct("a", "b"), false, "ransom note 1")
