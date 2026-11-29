@@ -188,9 +188,22 @@ check(maxNumberOfBalloons("leetcode"), 0, "balloons 3")
  Input: nums = [0,1]      Output: 2
  Input: nums = [0,1,0]    Output: 2
  */
+
 func findMaxLength(_ nums: [Int]) -> Int {
-    // TODO: implement
-    return 0
+    var firstSeen: [Int: Int] = [0: -1]
+    var count = 0
+    var answer = 0
+    
+    for (index, num) in nums.enumerated() {
+        // marks -1 for 0 for even binary
+        count += num == 1 ? 1 : -1
+        if let firstIndex = firstSeen[count] {
+            answer = max(answer, index - firstIndex)
+        } else {
+            firstSeen[count] = index
+        }
+    }
+    return answer
 }
 
 check(findMaxLength([0, 1]), 2, "contiguous array 1")
