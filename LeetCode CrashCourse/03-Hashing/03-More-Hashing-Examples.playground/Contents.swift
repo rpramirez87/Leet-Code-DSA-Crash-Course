@@ -75,15 +75,15 @@ check(groupAnagrams(["a"]), [["a"]], "group anagrams: single word")
  - Time: O(n). Space: O(n).
  */
 func minimumCardPickup(_ cards: [Int]) -> Int {
-    var counts = [Int: Int]()
-    var duplicateFounds = [Int]()
+    var lastSeen = [Int: Int]()
+    var answer = Int.max
     for (index, card) in cards.enumerated() {
-        if let duplicateIndex = counts[card] {
-            duplicateFounds.append((index - duplicateIndex) + 1)
+        if let duplicateIndex = lastSeen[card] {
+            answer = min(answer,(index - duplicateIndex) + 1)
         }
-        counts[card] = index
+        lastSeen[card] = index
     }
-    return duplicateFounds.sorted().first ?? -1
+    return answer == Int.max ? -1 : answer
 }
 
 check(minimumCardPickup([1, 2, 6, 2, 1]), 3, "card pickup: textbook example")
