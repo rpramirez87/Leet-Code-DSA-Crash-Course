@@ -28,8 +28,17 @@ func normalized(_ groups: [[String]]) -> [[String]] {
    Space: O(n · m) to store every string in the map.
  */
 func groupAnagrams(_ strs: [String]) -> [[String]] {
-    // TODO: implement
-    return []
+    var stringGroup = [String: [String]]()
+    
+    for string in strs {
+        let stringKey = String(string.sorted())
+        stringGroup[stringKey, default: [String]()].append(string)
+    }
+    var answer = [[String]]()
+    for group in stringGroup.values {
+        answer.append(group)
+    }
+    return answer
 }
 
 check(normalized(groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"])),
