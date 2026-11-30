@@ -40,7 +40,10 @@
          location = "group:02-Counting.playground">
       </FileRef>
       <FileRef
-         location = "group:03-Hashing-Challenges.playground">
+         location = "group:03-More-Hashing-Examples.playground">
+      </FileRef>
+      <FileRef
+         location = "group:04-Hashing-Challenges.playground">
       </FileRef>
    </Group>
    <Group
