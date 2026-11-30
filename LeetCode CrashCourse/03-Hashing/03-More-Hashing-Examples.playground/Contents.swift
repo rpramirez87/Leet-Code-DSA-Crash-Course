@@ -133,7 +133,7 @@ func maximumSum(_ nums: [Int]) -> Int {
     
     for digitSums in digitSumsCount {
         guard digitSums.value.count >= 2 else { continue }
-        let sorted = digitSums.value.sorted()
+        let sorted = digitSums.value.sorted(by: >)
         let sum = sorted[0] + sorted[1]
         answer = max(answer, sum)
     }
