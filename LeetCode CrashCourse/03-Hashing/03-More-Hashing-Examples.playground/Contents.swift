@@ -80,9 +80,8 @@ func minimumCardPickup(_ cards: [Int]) -> Int {
     for (index, card) in cards.enumerated() {
         if let duplicateIndex = counts[card] {
             duplicateFounds.append((index - duplicateIndex) + 1)
-        } else {
-            counts[card] = index
         }
+        counts[card] = index
     }
     return duplicateFounds.sorted().first ?? -1
 }
@@ -91,6 +90,7 @@ check(minimumCardPickup([1, 2, 6, 2, 1]), 3, "card pickup: textbook example")
 check(minimumCardPickup([3, 4, 2, 3, 4, 7]), 4, "card pickup: [3, 4, 2, 3]")
 check(minimumCardPickup([1, 0, 5, 3]), -1, "card pickup: no duplicates")
 check(minimumCardPickup([5, 5]), 2, "card pickup: adjacent pair")
+check(minimumCardPickup([7, 1, 2, 3, 7, 7]), 2, "card pickup: 3 copies, nearest pair wins")
 
 /*
  Example 3: 2342. Max Sum of a Pair With Equal Sum of Digits
