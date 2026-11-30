@@ -37,6 +37,23 @@ func groupAnagrams(_ strs: [String]) -> [[String]] {
     return Array(stringGroup.values)
 }
 
+// Optimal solution using asciiValue
+func groupAnagramsByCount(_ strs: [String]) -> [[String]] {
+    var groups = [[Int]: [String]]()
+    let aValue = Character("a").asciiValue!
+
+    for word in strs {
+        // Count each letter a–z. Anagrams end up with identical count arrays.
+        var counts = Array(repeating: 0, count: 26)
+        for character in word {
+            counts[Int(character.asciiValue! - aValue)] += 1
+        }
+        
+        groups[counts, default: []].append(word)
+    }
+    return Array(groups.values)
+}
+
 check(normalized(groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"])),
       [["ate", "eat", "tea"], ["bat"], ["nat", "tan"]], "group anagrams: textbook example")
 check(groupAnagrams([""]), [[""]], "group anagrams: empty string")
