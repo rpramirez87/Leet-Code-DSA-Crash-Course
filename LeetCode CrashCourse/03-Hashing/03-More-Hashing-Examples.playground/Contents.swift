@@ -108,16 +108,36 @@ check(minimumCardPickup([7, 1, 2, 3, 7, 7]), 2, "card pickup: 3 copies, nearest 
  - Time: O(n · d) where d is the number of digits (constant for bounded ints). Space: O(n).
  */
 func digitSum(_ num: Int) -> Int {
-    // TODO: implement
-    return 0
+    var number = num
+    var digitSum = 0
+    while number > 0 {
+        digitSum += number % 10
+        number = number / 10
+    }
+    return digitSum
 }
 
 check(digitSum(1234), 10, "digit sum helper")
+check(digitSum(12345), 15, "digit sum helper 2")
 check(digitSum(7), 7, "digit sum helper: single digit")
 
 func maximumSum(_ nums: [Int]) -> Int {
-    // TODO: implement
-    return 0
+    var digitSumsCount = [Int: [Int]]()
+    
+    for num in nums {
+        let digitSum = digitSum(num)
+        digitSumsCount[digitSum, default: []].append(num)
+    }
+    
+    var answer = -1
+    
+    for digitSums in digitSumsCount {
+        guard digitSums.value.count >= 2 else { continue }
+        let sorted = digitSums.value.sorted()
+        let sum = sorted[0] + sorted[1]
+        answer = max(answer, sum)
+    }
+    return answer
 }
 
 check(maximumSum([18, 43, 36, 13, 7]), 54, "equal digit sum: textbook example")
