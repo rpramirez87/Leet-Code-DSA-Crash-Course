@@ -122,20 +122,14 @@ check(digitSum(12345), 15, "digit sum helper 2")
 check(digitSum(7), 7, "digit sum helper: single digit")
 
 func maximumSum(_ nums: [Int]) -> Int {
-    var digitSumsCount = [Int: [Int]]()
-    
-    for num in nums {
-        let digitSum = digitSum(num)
-        digitSumsCount[digitSum, default: []].append(num)
-    }
-    
+    var largest = [Int: Int]()   // digit sum -> largest number seen with it
     var answer = -1
-    
-    for digitSums in digitSumsCount {
-        guard digitSums.value.count >= 2 else { continue }
-        let sorted = digitSums.value.sorted(by: >)
-        let sum = sorted[0] + sorted[1]
-        answer = max(answer, sum)
+    for num in nums {
+        let key = digitSum(num)
+        if let best = largest[key] {
+            answer = max(answer, best + num)   // pair with the best partner so far
+        }
+        largest[key] = max(largest[key] ?? num, num)
     }
     return answer
 }
@@ -143,6 +137,7 @@ func maximumSum(_ nums: [Int]) -> Int {
 check(maximumSum([18, 43, 36, 13, 7]), 54, "equal digit sum: textbook example")
 check(maximumSum([10, 12, 19, 14]), -1, "equal digit sum: no pair")
 check(maximumSum([51, 71, 17, 42]), 93, "equal digit sum: two groups, best is 51 + 42")
+check(maximumSum([9, 18, 36]), 54, "equal digit sum: 3 in one group, two largest win")
 
 /*
  Example 4: 2352. Equal Row and Column Pairs
