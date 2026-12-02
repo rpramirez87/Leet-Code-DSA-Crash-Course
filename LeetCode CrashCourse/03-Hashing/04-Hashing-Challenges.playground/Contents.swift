@@ -269,8 +269,18 @@ check(numJewelsInStones("z", "ZZ"), 0, "jewels 2")
  Input: s = "pwwkew"     Output: 3   ("wke")
  */
 func lengthOfLongestSubstring(_ s: String) -> Int {
-    // TODO: implement
-    return 0
+    var lastSeen = [Character: Int]()
+    var leftIndex = 0
+    var answer = 0
+    
+    for (rightIndex, char) in s.enumerated() {
+        if let lastSeenIndex = lastSeen[char], lastSeenIndex >= leftIndex {
+            leftIndex = lastSeenIndex + 1 // jump past the earlier copy
+        }
+        lastSeen[char] = rightIndex
+        answer = max(answer, rightIndex - leftIndex + 1)
+    }
+    return answer
 }
 
 check(lengthOfLongestSubstring("abcabcbb"), 3, "longest substring 1")
@@ -278,3 +288,4 @@ check(lengthOfLongestSubstring("bbbbb"), 1, "longest substring 2")
 check(lengthOfLongestSubstring("pwwkew"), 3, "longest substring 3")
 check(lengthOfLongestSubstring(""), 0, "longest substring (empty)")
 check(lengthOfLongestSubstring("abba"), 2, "longest substring 4")
+check(lengthOfLongestSubstring("abcdef"), 6, "longest substring: no repeats, whole string")
