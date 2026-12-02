@@ -248,13 +248,10 @@ check(canConstruct("aa", "aab"), true, "ransom note 3")
  Input: jewels = "z",  stones = "ZZ"        Output: 0
  */
 func numJewelsInStones(_ jewels: String, _ stones: String) -> Int {
-    var jewelDict = [Character: Int]()
-    for jewel in jewels {
-        jewelDict[jewel, default: 0] += 1
-    }
+    let jewels = Set(jewels)
     var answer = 0
-    for stone in stones {
-        answer += jewelDict[stone, default: 0]
+    for stone in stones where jewels.contains(stone) {
+        answer += 1
     }
     return answer
 }
