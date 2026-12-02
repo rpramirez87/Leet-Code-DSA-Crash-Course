@@ -155,8 +155,23 @@ check(maximumSum([9, 18, 36]), 54, "equal digit sum: 3 in one group, two largest
  - Time: O(n²) to build both maps. Space: O(n²).
  */
 func equalPairs(_ grid: [[Int]]) -> Int {
-    // TODO: implement
-    return 0
+    
+    var rowCounts = [[Int]: Int]()
+    for row in grid {
+        rowCounts[row, default: 0] += 1
+    }
+    
+    var colCounts = [[Int]: Int]()
+    for col in 0..<grid[0].count {
+        let column = grid.map { $0[col] }
+        colCounts[column, default: 0] += 1
+    }
+    
+    var answer = 0
+    for (pattern, rowCount) in rowCounts {
+        answer += rowCount * colCounts[pattern, default: 0]
+    }
+    return answer
 }
 
 check(equalPairs([[3, 2, 1], [1, 7, 6], [2, 7, 7]]), 1, "equal pairs: textbook example")
